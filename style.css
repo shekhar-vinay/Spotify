@@ -1,0 +1,310 @@
+/* General Body Styles */
+body {
+    background-color: black;
+    color: white;
+    margin: 0;
+    font-family: "Montserrat", sans-serif;
+    overflow: hidden; /* This prevents the entire page from scrolling, relying on .content to scroll instead */
+}
+
+.main {
+    display: flex;
+    height: 100vh;
+    padding: 0.5rem; /* Add some padding around the main container */
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    background-color: #000;
+    width: 340px;
+    border-radius: 1rem; /* 16px */
+    margin-right: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.navigation {
+    background-color: #121212;
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    height: 120px;
+}
+
+.nav-option {
+    display: flex;
+    align-items: center;
+    opacity: 0.7;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.nav-option:hover {
+    opacity: 1;
+}
+
+.nav-option i {
+    font-size: 1.25rem;
+}
+
+.nav-option a {
+    text-decoration: none;
+    color: white;
+    font-size: 1rem; /* 16px */
+    font-weight: 600;
+    margin-left: 1rem; /* 16px */
+}
+
+.nav-lib {
+    background-color: #121212;
+    border-radius: 1rem;
+    flex: 1;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* MODIFIED: Using Flexbox for alignment */
+.library {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.25rem 1.5rem;
+}
+
+.library .library-options {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0.7;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.library .library-options:hover {
+    opacity: 1;
+}
+
+.library img {
+    height: 1.25rem;
+    width: 1.25rem;
+}
+
+.library span {
+    font-weight: 600;
+}
+
+.library .fa-plus {
+    opacity: 0.7;
+}
+.library .fa-plus:hover {
+    opacity: 1;
+}
+
+
+.create-list, .browse {
+    margin: 0.5rem 1rem;
+    padding: 1rem 1.25rem;
+    background-color: #242424;
+    border-radius: 1rem;
+}
+
+h6 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+}
+
+p {
+    margin: 0 0 1rem 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    border: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    /* Note: transform: scale(0.8) makes buttons small. Removed for better default. */
+}
+button:hover {
+    transform: scale(1.05);
+}
+
+/* --- Main Content --- */
+.content {
+    background-color: #121212;
+    flex: 1;
+    border-radius: 1rem;
+    overflow: auto;
+    padding: 0 1.5rem;
+}
+
+/* MODIFIED: Using Flexbox for a responsive sticky nav */
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    background-color: #121212;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    z-index: 10;
+}
+
+.sticky-nav-left img {
+    height: 1.25rem;
+    margin-right: 0.5rem;
+}
+
+.sticky-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sticky-nav .exp {
+    background-color: white;
+    color: black;
+}
+
+.sticky-nav .badge {
+    background-color: black;
+    color: white;
+}
+
+.sticky-nav .fa-user {
+    background-color: black;
+    border-radius: 50%;
+    padding: 0.4rem 0.5rem;
+}
+
+
+@media (max-width: 1000px) {
+    .exp {
+        display: none; /* A better way to hide */
+    }
+    .fwdicon {
+        display: none;
+    }
+}
+
+/* MODIFIED: Cards now wrap and have a gap */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+h2 {
+    margin: 1rem 0;
+}
+
+.card {
+    width: 150px;
+    background-color: #181818;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.card:hover {
+    background-color: #282828;
+}
+
+.card-img {
+    width: 100%;
+    border-radius: 0.5rem;
+}
+
+.card-title {
+    font-weight: 600;
+    margin: 0.5rem 0;
+}
+
+.card-info {
+    font-size: 0.8rem;
+    color: #a7a7a7;
+    margin: 0;
+}
+
+/* --- Music Player --- */
+.player {
+    background-color: black;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.song {
+    width: 25%;
+}
+
+/* MODIFIED: Centered player controls and progress bar */
+.play {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.playback-ctrls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.playback-ctrls img {
+    height: 1rem;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.playback-ctrls img:hover {
+    opacity: 1;
+}
+
+/* Main play button is larger */
+.playback-ctrls img:nth-child(3) {
+    height: 2rem;
+    opacity: 1;
+}
+
+.progress-bar {
+    display: flex;
+    width: 70%;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+}
+
+/* Basic styling for a custom range slider */
+.progress-slider {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: #4d4d4d;
+    height: 4px;
+    border-radius: 100px;
+    cursor: pointer;
+}
+
+.progress-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background-color: white;
+    border-radius: 50%;
+}
